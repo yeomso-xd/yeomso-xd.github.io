@@ -1,0 +1,385 @@
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- 변수 선언 -->
+<style>
+:root {
+  color-scheme: light dark;
+  --color-background-primary: light-dark(rgba(255, 255, 255, 1), rgba(48, 48, 46, 1));
+  --color-background-secondary: light-dark(rgba(245, 244, 237, 1), rgba(38, 38, 36, 1));
+  --color-background-tertiary: light-dark(rgba(250, 249, 245, 1), rgba(20, 20, 19, 1));
+  --color-background-inverse: light-dark(rgba(20, 20, 19, 1), rgba(250, 249, 245, 1));
+  --color-background-ghost: light-dark(rgba(255, 255, 255, 0), rgba(48, 48, 46, 0));
+  --color-background-info: light-dark(rgba(214, 228, 246, 1), rgba(37, 62, 95, 1));
+  --color-background-danger: light-dark(rgba(247, 236, 236, 1), rgba(96, 42, 40, 1));
+  --color-background-success: light-dark(rgba(233, 241, 220, 1), rgba(27, 70, 20, 1));
+  --color-background-warning: light-dark(rgba(246, 238, 223, 1), rgba(72, 58, 15, 1));
+  --color-background-disabled: light-dark(rgba(255, 255, 255, 0.5), rgba(48, 48, 46, 0.5));
+  --color-text-primary: light-dark(rgba(20, 20, 19, 1), rgba(250, 249, 245, 1));
+  --color-text-secondary: light-dark(rgba(61, 61, 58, 1), rgba(194, 192, 182, 1));
+  --color-text-tertiary: light-dark(rgba(115, 114, 108, 1), rgba(156, 154, 146, 1));
+  --color-text-inverse: light-dark(rgba(255, 255, 255, 1), rgba(20, 20, 19, 1));
+  --color-text-info: light-dark(rgba(50, 102, 173, 1), rgba(128, 170, 221, 1));
+  --color-text-danger: light-dark(rgba(127, 44, 40, 1), rgba(238, 136, 132, 1));
+  --color-text-success: light-dark(rgba(38, 91, 25, 1), rgba(122, 185, 72, 1));
+  --color-text-warning: light-dark(rgba(90, 72, 21, 1), rgba(209, 160, 65, 1));
+  --color-text-disabled: light-dark(rgba(20, 20, 19, 0.5), rgba(250, 249, 245, 0.5));
+  --color-text-ghost: light-dark(rgba(115, 114, 108, 0.5), rgba(156, 154, 146, 0.5));
+  --color-border-primary: light-dark(rgba(31, 30, 29, 0.4), rgba(222, 220, 209, 0.4));
+  --color-border-secondary: light-dark(rgba(31, 30, 29, 0.3), rgba(222, 220, 209, 0.3));
+  --color-border-tertiary: light-dark(rgba(31, 30, 29, 0.15), rgba(222, 220, 209, 0.15));
+  --color-border-inverse: light-dark(rgba(255, 255, 255, 0.3), rgba(20, 20, 19, 0.15));
+  --color-border-ghost: light-dark(rgba(31, 30, 29, 0), rgba(222, 220, 209, 0));
+  --color-border-info: light-dark(rgba(70, 130, 213, 1), rgba(70, 130, 213, 1));
+  --color-border-danger: light-dark(rgba(167, 61, 57, 1), rgba(205, 92, 88, 1));
+  --color-border-success: light-dark(rgba(67, 116, 38, 1), rgba(89, 145, 48, 1));
+  --color-border-warning: light-dark(rgba(128, 92, 31, 1), rgba(168, 120, 41, 1));
+  --color-border-disabled: light-dark(rgba(31, 30, 29, 0.1), rgba(222, 220, 209, 0.1));
+  --color-ring-primary: light-dark(rgba(20, 20, 19, 0.7), rgba(250, 249, 245, 0.7));
+  --color-ring-secondary: light-dark(rgba(61, 61, 58, 0.7), rgba(194, 192, 182, 0.7));
+  --color-ring-inverse: light-dark(rgba(255, 255, 255, 0.7), rgba(20, 20, 19, 0.7));
+  --color-ring-info: light-dark(rgba(50, 102, 173, 0.5), rgba(128, 170, 221, 0.5));
+  --color-ring-danger: light-dark(rgba(167, 61, 57, 0.5), rgba(205, 92, 88, 0.5));
+  --color-ring-success: light-dark(rgba(67, 116, 38, 0.5), rgba(89, 145, 48, 0.5));
+  --color-ring-warning: light-dark(rgba(128, 92, 31, 0.5), rgba(168, 120, 41, 0.5));
+  --font-sans: Anthropic Sans, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-text-xs-size: 12px;
+  --font-text-sm-size: 14px;
+  --font-text-md-size: 16px;
+  --font-text-lg-size: 20px;
+  --font-heading-xs-size: 12px;
+  --font-heading-sm-size: 14px;
+  --font-heading-md-size: 16px;
+  --font-heading-lg-size: 20px;
+  --font-heading-xl-size: 24px;
+  --font-heading-2xl-size: 28px;
+  --font-heading-3xl-size: 36px;
+  --font-text-xs-line-height: 1.4;
+  --font-text-sm-line-height: 1.4;
+  --font-text-md-line-height: 1.4;
+  --font-text-lg-line-height: 1.25;
+  --font-heading-xs-line-height: 1.4;
+  --font-heading-sm-line-height: 1.4;
+  --font-heading-md-line-height: 1.4;
+  --font-heading-lg-line-height: 1.25;
+  --font-heading-xl-line-height: 1.25;
+  --font-heading-2xl-line-height: 1.1;
+  --font-heading-3xl-line-height: 1;
+  --border-radius-xs: 4px;
+  --border-radius-sm: 6px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 10px;
+  --border-radius-xl: 12px;
+  --border-radius-full: 9999px;
+  --border-width-regular: 0.5px;
+  --shadow-hairline: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}</style>
+
+<!-- 기존 스타일 -->
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans, sans-serif); }
+.container { padding: 1rem 0; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+.nav-btn {
+  padding: 6px 14px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary);
+  background: var(--color-background-primary); color: var(--color-text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .2s; white-space: nowrap;
+}
+.nav-btn:hover { background: var(--color-background-secondary); }
+.nav-btn.active {
+  background: var(--color-background-info); color: var(--color-text-info);
+  border-color: var(--color-border-info);
+}
+.section { display: none; }
+.section.active { display: block; }
+.card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1rem;
+}
+.card-title {
+  font-size: 14px; font-weight: 500; color: var(--color-text-primary);
+  margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+}
+.badge {
+  font-size: 11px; padding: 2px 8px; border-radius: 10px;
+  font-weight: 400;
+}
+.badge-blue { background: var(--color-background-info); color: var(--color-text-info); }
+.badge-amber { background: var(--color-background-warning); color: var(--color-text-warning); }
+.badge-red { background: var(--color-background-danger); color: var(--color-text-danger); }
+.badge-green { background: var(--color-background-success); color: var(--color-text-success); }
+.body-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; }
+.divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 12px 0; }
+.compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1rem; }
+.compare-card {
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md); padding: 12px;
+}
+.compare-card.highlight { border-color: var(--color-border-info); border-width: 1.5px; }
+.compare-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--color-text-primary); }
+.compare-sub { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+.row-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 13px;
+}
+.row-item:last-child { border-bottom: none; padding-bottom: 0; }
+.row-label { color: var(--color-text-secondary); min-width: 90px; flex-shrink: 0; font-size: 12px; padding-top: 1px; }
+.row-val { color: var(--color-text-primary); line-height: 1.6; }
+.timeline { position: relative; padding-left: 20px; }
+.timeline::before { content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--color-border-secondary); }
+.tl-item { position: relative; margin-bottom: 16px; }
+.tl-dot { position: absolute; left: -17px; top: 4px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--color-border-info); background: var(--color-background-info); }
+.tl-year { font-size: 11px; font-weight: 500; color: var(--color-text-info); margin-bottom: 3px; }
+.tl-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.problem-item {
+  background: var(--color-background-secondary); border-radius: var(--border-radius-md);
+  padding: 12px; margin-bottom: 8px;
+}
+.problem-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.problem-body { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+.ask-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 12px; border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-secondary);
+  background: var(--color-background-primary); font-size: 12px;
+  color: var(--color-text-secondary); cursor: pointer; margin-top: 8px;
+  transition: all .15s;
+}
+.ask-btn:hover { background: var(--color-background-secondary); color: var(--color-text-primary); }
+.section-heading { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 12px; }
+.p5 { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 10px; }
+</style>
+
+<!-- 커스텀 스타일 -->
+<style>
+  /* 기본 스타일 오버라이드 */
+  body { word-break: keep-all; }
+  .container { width: 70%; max-width: 800px; min-width: 300px; margin: 0 auto; }
+  .compare-grid { position: relative; overflow-x: scroll; }
+  .compare-grid::-webkit-scrollbar { display: none; }
+  .compare-card { min-width: 250px; }
+
+  /* 내 스타일 */
+  .user-note { margin: 1em 0; }
+  .user-note h2 { margin: 0.8em 0 0.5em; }
+  .user-note p { font-size: 13px; line-height: 1.7; }
+</style>
+
+<!-- -------------------------------------------------- -->
+
+<!-- 1회차 -->
+<div class="container">
+
+  <div class="user-note">
+    <h2>09_집단 안보</h2>
+    <p>계획: 나 혼자 미래를 대비하는 것.<br>전략: 변화하는 상대에 맞추어 대비하는 것.</p>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="show('s1', this)">1. 역사와 발전</button>
+    <button class="nav-btn" onclick="show('s2', this)">2. 이론 비교</button>
+    <button class="nav-btn" onclick="show('s3', this)">3. 현실의 문제</button>
+    <button class="nav-btn" onclick="show('s4', this)">4. 안보리 개혁</button>
+    <button class="nav-btn" onclick="show('s5', this)">5. 한국과 UN</button>
+  </div>
+
+  <!-- 1. 역사와 발전 -->
+  <div class="section active" id="s1">
+    <p class="section-heading">집단 안보의 성장과 발전</p>
+    <div class="card">
+      <div class="card-title">개념 정의 <span class="badge badge-blue">Collective Security</span></div>
+      <p class="body-text">국제 사회의 모든 국가가 하나의 공동체를 형성하여, 어느 국가에 대한 침략이든 <strong style="font-weight:500;color:var(--color-text-primary)">공동의 위협</strong>으로 간주하고 집단적으로 대응하는 안보 체제. '하나는 모두를 위해, 모두는 하나를 위해(All for one, One for all)'라는 원리.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1918 — 윌슨 대통령의 14개조</div>
+        <div class="tl-text">1차 세계대전 종전 후 우드로 윌슨이 제안. 민족자결주의, 군비축소, 집단 안보 원칙을 포함. 이상주의(자유주의) 국제질서의 출발점.</div>
+        <button class="ask-btn" onclick="sendPrompt('윌슨 대통령의 14개조 원칙과 집단 안보 구상을 자세히 설명해줘')">더 알아보기 ↗</button>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1919 — 국제연맹(League of Nations) 창설</div>
+        <div class="tl-text">집단 안보를 제도화한 최초의 시도. 그러나 미국 상원의 비준 거부로 미국 불참. 일본·독일·이탈리아의 침략에 무력하게 대응하며 실패.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1945 — UN 창설</div>
+        <div class="tl-text">2차 세계대전 종전 후 샌프란시스코 회의에서 설립. 안전보장이사회(상임이사국 5개국 + 비상임 10개국) 체제로 집단 안보를 재건. 국제연맹의 실패를 교훈 삼아 강대국의 참여와 주도권 인정.</div>
+        <button class="ask-btn" onclick="sendPrompt('국제연맹이 실패하고 UN이 만들어진 과정을 비교해서 설명해줘')">연맹 vs UN 비교 ↗</button>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">냉전 기간 — 기능 마비</div>
+        <div class="tl-text">미·소 대립으로 안보리 거부권 남용. 집단 안보의 실질적 작동 불가. UN은 주로 평화유지(PKO)나 인도주의 기능에 집중.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1991 이후 — 탈냉전과 재활성화 시도</div>
+        <div class="tl-text">걸프전(1990-91)에서 UN 안보리 결의로 다국적군 구성 → 집단 안보의 모범 사례로 평가. 이후 소말리아·르완다·보스니아 등에서 다시 한계 노출.</div>
+        <button class="ask-btn" onclick="sendPrompt('걸프전이 집단 안보의 성공 사례로 불리는 이유를 설명해줘')">걸프전 사례 ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 이론 비교 -->
+  <div class="section" id="s2">
+    <p class="section-heading">집단 안보 vs 집단 방위 vs 세력 균형</p>
+    <div class="compare-grid">
+      <div class="compare-card highlight">
+        <div class="compare-title">집단 안보 <span class="badge badge-blue">자유주의</span></div>
+        <hr class="divider">
+        <div class="compare-sub">
+          <div class="row-item"><span class="row-label">전제</span><span class="row-val">국제 사회 전체가 공동체</span></div>
+          <div class="row-item"><span class="row-label">대상</span><span class="row-val">누구든 침략자 = 공동의 적</span></div>
+          <div class="row-item"><span class="row-label">회원</span><span class="row-val">보편적 (모든 국가)</span></div>
+          <div class="row-item"><span class="row-label">제도</span><span class="row-val">UN 안보리 결의</span></div>
+          <div class="row-item"><span class="row-label">예시</span><span class="row-val">UN 집단 안보 체제</span></div>
+        </div>
+        <button class="ask-btn" onclick="sendPrompt('집단 안보의 자유주의적 이상과 현실적 한계를 설명해줘')">심화 질문 ↗</button>
+      </div>
+      <div class="compare-card">
+        <div class="compare-title">집단 방위 <span class="badge badge-amber">동맹</span></div>
+        <hr class="divider">
+        <div class="compare-sub">
+          <div class="row-item"><span class="row-label">전제</span><span class="row-val">특정 위협에 대한 공동 대응</span></div>
+          <div class="row-item"><span class="row-label">대상</span><span class="row-val">특정 외부의 적</span></div>
+          <div class="row-item"><span class="row-label">회원</span><span class="row-val">선택적 (이해관계 공유국)</span></div>
+          <div class="row-item"><span class="row-label">제도</span><span class="row-val">방위조약 (Article 5)</span></div>
+          <div class="row-item"><span class="row-label">예시</span><span class="row-val">NATO, 한미상호방위조약</span></div>
+        </div>
+        <button class="ask-btn" onclick="sendPrompt('집단 방위(collective defense)와 집단 안보(collective security)의 차이를 설명해줘')">차이점 ↗</button>
+      </div>
+      <div class="compare-card">
+        <div class="compare-title">세력 균형 <span class="badge badge-red">현실주의</span></div>
+        <hr class="divider">
+        <div class="compare-sub">
+          <div class="row-item"><span class="row-label">전제</span><span class="row-val">무정부 상태의 국제체제</span></div>
+          <div class="row-item"><span class="row-label">대상</span><span class="row-val">지나치게 강해진 국가</span></div>
+          <div class="row-item"><span class="row-label">회원</span><span class="row-val">유동적 (이익에 따라 변화)</span></div>
+          <div class="row-item"><span class="row-label">제도</span><span class="row-val">동맹 형성·전환</span></div>
+          <div class="row-item"><span class="row-label">예시</span><span class="row-val">19세기 유럽 협조 체제</span></div>
+        </div>
+        <button class="ask-btn" onclick="sendPrompt('세력 균형 이론과 현실주의 관점에서 집단 안보를 어떻게 비판하나?')">현실주의 비판 ↗</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">핵심 차이: 침략자의 사전 특정 여부</div>
+      <p class="body-text">집단 안보는 사전에 적을 특정하지 않는다. 침략이 발생했을 때 침략 행위 자체를 적으로 규정하고 모두가 응징. 반면 집단 방위와 세력 균형은 <strong style="font-weight:500;color:var(--color-text-primary)">사전에 가상의 적이 설정</strong>되어 있다는 점에서 근본적으로 다르다.</p>
+    </div>
+  </div>
+
+  <!-- 3. 현실의 문제 -->
+  <div class="section" id="s3">
+    <p class="section-heading">집단 안보의 현실적 문제</p>
+    <div class="problem-item">
+      <div class="problem-title">① 보편주의 vs 지역주의의 충돌</div>
+      <div class="problem-body">UN 헌장 51조는 지역적 안보 기구를 허용. NATO, 아프리카연합(AU), 아랍연맹 등 지역 안보 기구가 UN 안보리 승인 없이 독자적 행동을 취하는 경우 발생. 코소보 사태(1999)에서 NATO의 독자적 군사 개입이 대표적 갈등 사례.</div>
+      <button class="ask-btn" onclick="sendPrompt('코소보 사태에서 보편주의(UN)와 지역주의(NATO) 충돌을 설명해줘')">코소보 사례 ↗</button>
+    </div>
+    <div class="problem-item">
+      <div class="problem-title">② 강자의 논리 (강대국 이익 우선)</div>
+      <div class="problem-body">집단 안보는 모든 국가를 평등하게 취급해야 하지만, 현실에서는 강대국의 이익이 반영된 선택적 개입이 발생. 르완다 학살(1994)에서 국제사회는 개입을 거부했고, 이라크 침공(2003)에서는 미국이 안보리 승인 없이 독자 행동. 집단 안보가 강대국의 정책 도구로 활용된다는 비판.</div>
+      <button class="ask-btn" onclick="sendPrompt('르완다 학살 때 UN이 개입하지 않은 이유와 강자의 논리를 설명해줘')">르완다 사례 ↗</button>
+    </div>
+    <div class="problem-item">
+      <div class="problem-title">③ 권능의 다툼 (제도적 권한 갈등)</div>
+      <div class="problem-body">안보리와 총회 간 권한 충돌 문제. '평화를 위한 단결 결의'(Uniting for Peace, 1950) — 안보리가 거부권으로 마비될 때 총회가 긴급특별회의를 소집해 집단 조치를 권고할 수 있도록 함. 그러나 총회 결의는 권고적 효력만 있어 구속력이 없음. 또한 사무국의 역할과 안보리 권위 간의 긴장도 존재.</div>
+      <button class="ask-btn" onclick="sendPrompt('UN 안보리와 총회 간 권한 분쟁과 평화를 위한 단결 결의를 설명해줘')">권한 문제 ↗</button>
+    </div>
+  </div>
+
+  <!-- 4. 안보리 개혁 -->
+  <div class="section" id="s4">
+    <p class="section-heading">UN 안전보장이사회 개혁 논의</p>
+    <div class="card">
+      <div class="card-title">현재 구조 <span class="badge badge-amber">1945년 체제</span></div>
+      <div class="row-item"><span class="row-label">P5 (상임)</span><span class="row-val">미국, 영국, 프랑스, 러시아, 중국 — 거부권(veto) 보유</span></div>
+      <div class="row-item"><span class="row-label">비상임 10개국</span><span class="row-val">2년 임기, 지역별 순환, 거부권 없음</span></div>
+      <div class="row-item"><span class="row-label">문제</span><span class="row-val">75년 전 승전국 구조, 아프리카·남미·아시아 과소 대표</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">주요 개혁안 비교</div>
+      <div class="row-item">
+        <span class="row-label"><span class="badge badge-blue">G4안</span></span>
+        <span class="row-val">일본·독일·인도·브라질이 상임이사국 추가 주장. 아프리카 2개국 추가 요구와 연계. 중국·파키스탄 등의 반대로 성사 어려움.</span>
+      </div>
+      <div class="row-item">
+        <span class="row-label"><span class="badge badge-amber">AFC안</span></span>
+        <span class="row-val">아프리카 그룹(아프리카연합)은 아프리카 2개 상임이사국 + 거부권 요구. 현 P5 거부권 제도 자체에 비판적.</span>
+      </div>
+      <div class="row-item">
+        <span class="row-label"><span class="badge badge-red">Coffee Club</span></span>
+        <span class="row-val">이탈리아·파키스탄·한국·스페인 등. 상임이사국 확대 반대. 비상임 의석 늘리는 방향 선호 (지역별 반상임이사국 도입 등).</span>
+      </div>
+      <button class="ask-btn" onclick="sendPrompt('UN 안보리 개혁을 주장하는 그룹들의 입장과 한국의 입장을 설명해줘')">한국 입장 ↗</button>
+    </div>
+    <div class="card">
+      <div class="card-title">개혁의 구조적 어려움</div>
+      <p class="body-text">UN 헌장 108조에 따르면 헌장 개정은 총회 3분의 2 이상 찬성 + <strong style="font-weight:500;color:var(--color-text-primary)">P5 전원 비준</strong> 필요. 즉 P5 중 하나라도 반대하면 개혁 불가. 현재 P5의 자국 이익과 직결되므로 개혁은 구조적으로 막혀 있는 상태.</p>
+    </div>
+  </div>
+
+  <!-- 5. 한국과 UN -->
+  <div class="section" id="s5">
+    <p class="section-heading">한국과 UN — 정부 수립에서 현재까지</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1947 — UNTCOK 설치</div>
+        <div class="tl-text">UN 한국 임시위원단(United Nations Temporary Commission on Korea) 파견. 한반도 총선거 감시 임무. 소련·북한의 거부로 남한 지역에서만 선거 실시 가능.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1948 — 대한민국 정부 수립 승인</div>
+        <div class="tl-text">UN 총회 결의 195(III): "한반도의 유일한 합법 정부"로 대한민국 승인 (1948.12). UN의 한국 정부 수립 승인은 국제적 정통성의 핵심 근거가 됨. UNCOK(한국위원단)으로 기구 개편.</div>
+        <button class="ask-btn" onclick="sendPrompt('UN 총회 결의 195호와 대한민국 정부 수립의 국제법적 의미를 설명해줘')">법적 의미 ↗</button>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1950.6 — 한국 전쟁 발발과 UN 참전</div>
+        <div class="tl-text">북한의 남침 직후 UN 안보리 긴급 소집. 소련이 중국 대표권 문제로 안보리 회의 불참 중 → 거부권 행사 불가 → 안보리 결의 82·83·84호로 UN군 파견 결의. <strong style="font-weight:500;color:var(--color-text-primary)">집단 안보가 실제로 작동한 역사적 사례</strong>로 평가.</div>
+        <button class="ask-btn" onclick="sendPrompt('한국 전쟁에서 소련 불참으로 거부권이 행사되지 않은 경위를 설명해줘')">소련 불참 경위 ↗</button>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1950.7 — UN군 사령부 설치</div>
+        <div class="tl-text">미국 주도 하에 16개국이 전투 병력 파병. 5개국이 의료 지원. UN 깃발 아래 다국적군 구성 — 집단 안보의 실제 운용 모델. 맥아더 장군이 초대 UN군 사령관 임명.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1991 — UN 동시 가입</div>
+        <div class="tl-text">냉전 종식 후 남북한 UN 동시 가입 (1991.9.17). 노태우 정부의 북방외교 성과. 두 개의 주권 국가로서 각각 UN 회원국이 되며 정식 국제사회 진출.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">현재 — PKO와 글로벌 기여</div>
+        <div class="tl-text">한국군의 UN 평화유지활동(PKO) 참여 확대. 레바논(UNIFIL), 남수단(UNMISS) 등 파견. UN 안보리 비상임이사국 두 차례 역임 (1996-97, 2013-14). 사무총장 배출 (반기문, 2007-2016).</div>
+        <button class="ask-btn" onclick="sendPrompt('한국의 UN PKO 활동과 글로벌 기여를 자세히 설명해줘')">PKO 활동 ↗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<!-- 2회차 -->
